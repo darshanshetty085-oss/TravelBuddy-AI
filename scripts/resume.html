@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Darshan Shetty - Resume</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #111827; margin: 0; font-size: 10.5pt; line-height: 1.38; }
+  .page { padding: 26px 34px; }
+  h1 { font-size: 22pt; margin: 0 0 2px; letter-spacing: 0.4px; }
+  .role { font-size: 11.5pt; font-weight: 600; color: #3730a3; margin: 0 0 4px; }
+  .contact { font-size: 9.5pt; color: #374151; margin-bottom: 10px; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: 1px; color: #3730a3; border-bottom: 1.5px solid #c7d2fe; padding-bottom: 2px; margin: 13px 0 6px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 2px 0 6px 16px; padding: 0; }
+  li { margin-bottom: 2.5px; }
+  .job { font-weight: 700; font-size: 10.8pt; margin: 6px 0 1px; }
+  .job span { font-weight: 400; color: #4b5563; }
+  .two { margin: 0 0 2px; }
+  @page { size: A4; margin: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Darshan Shetty</h1>
+  <div class="role">Aspiring Software Engineer | Java Backend Developer</div>
+  <div class="contact">Mumbai, Maharashtra &nbsp;|&nbsp; 9324376873 &nbsp;|&nbsp; shettydarshan797@gmail.com &nbsp;|&nbsp; github.com/darshanshetty085-oss</div>
+
+  <h2>Professional Summary</h2>
+  <p>Java backend developer with a strong foundation in Core Java, Object-Oriented Programming (OOP), JDBC, and SQL. Focused on backend development and building secure, efficient applications. Built a Spring Boot + Spring AI backend project (Support Copilot) with retrieval-augmented generation (RAG), JWT security with multi-tenant isolation, conversation memory, a tool-calling AI agent with human approval, and evaluation metrics. Quick learner with strong problem-solving skills and hands-on experience developing web-based projects.</p>
+
+  <h2>Skills</h2>
+  <p class="two"><strong>Languages:</strong> Java, SQL, JavaScript, HTML5, CSS</p>
+  <p class="two"><strong>Frameworks / Libraries:</strong> Spring Boot, Spring AI, Spring Security (JWT), Spring Data JPA, Node.js, Servlets/JSP</p>
+  <p class="two"><strong>Databases:</strong> PostgreSQL, MySQL, Qdrant (vector database), H2, SQLite</p>
+  <p class="two"><strong>Backend Concepts:</strong> REST APIs, RAG (Retrieval-Augmented Generation), LLM integration, OpenAI API, Tool calling / AI agents, Authentication and authorization, Multi-tenant data isolation, Docker, JDBC, OOP</p>
+  <p class="two"><strong>Tools:</strong> Maven, Git, Postman / cURL, Micrometer / Spring Boot Actuator</p>
+  <p class="two"><strong>Soft Skills:</strong> Communication | Teamwork | Problem Solving | Adaptability</p>
+  <p class="two"><strong>Languages:</strong> English | Hindi | Kannada</p>
+
+  <h2>Projects</h2>
+  <div class="job">TravelBuddy AI <span>&mdash; India travel companion (2026) &mdash; React, TypeScript, Java Spring Boot</span></div>
+  <ul>
+    <li>Built a full-stack travel web app with a React + TypeScript front end and a Java 21 Spring Boot REST API.</li>
+    <li>Added JWT login and registration with BCrypt password hashing and role-based access for travelers and admins.</li>
+    <li>Built a retrieval-augmented chat guide for 30+ Indian destinations with saved itineraries, PDF export and share links.</li>
+    <li>Added hotels, attraction tickets and a traveler community with SQLite locally and PostgreSQL in Docker.</li>
+    <li>Wrote JUnit 5 + MockMvc tests, Swagger (OpenAPI) docs and a Docker Compose setup.</li>
+  </ul>
+
+  <div class="job">Support Copilot <span>&mdash; AI Support Assistant (2026) &mdash; Java</span></div>
+  <ul>
+    <li>Built a Spring Boot and Spring AI backend that answers customer support questions only from the company's own uploaded documents (RAG).</li>
+    <li>Implemented document upload for PDF, DOCX, TXT, Markdown and HTML files: extracted text with Apache Tika, split it into 500-token chunks, and stored the embeddings in Qdrant (vector database).</li>
+    <li>Stored document status, file name, chunk count and timestamps in PostgreSQL using Spring Data JPA.</li>
+    <li>Built a chat endpoint that finds the top 5 matching chunks, sends them to the OpenAI model, and returns the answer with source citations. Added document filtering, document delete, a no-answer path, and cleanup of partial data when an upload fails.</li>
+    <li>Added JWT login and registration with BCrypt password hashing and three roles (CUSTOMER, AGENT, ADMIN). Every chunk and every query is filtered by the user's company (tenant), so one company never sees another company's data.</li>
+    <li>Added conversation memory in PostgreSQL (chat_messages), scoped to one conversation, company and user, so follow-up questions work. Only the last 10 messages go into the prompt.</li>
+    <li>Built a tool-calling agent (Spring AI ChatClient.tools) with four tools: order status, refund request, support ticket and knowledge base search. Each tool carries the caller's identity. Refunds need human approval: the agent can only create a PENDING request, and an AGENT or ADMIN approves or rejects it.</li>
+    <li>Added an evaluation endpoint that runs a sample question set and reports retrieval hit rate and citation accuracy. Added custom metrics (chat outcomes, retrieval and generation time, agent requests, tool calls, document ingestion, refund decisions) on Spring Boot Actuator (ADMIN only).</li>
+    <li>Added a local profile with H2 and fake AI beans, plus a browser dashboard (login, documents, agent chat, document chat, refunds, evaluation with JSON/CSV/Markdown export). It runs without Docker or an OpenAI key.</li>
+    <li>Wrote 47 automated tests (JUnit 5 + Mockito), including a test that starts the full Spring app with mocked AI beans, without Docker or an API key.</li>
+    <li>Added a Docker Compose file for PostgreSQL and Qdrant.</li>
+  </ul>
+
+  <div class="job">Tourist Guide Chatbot <span>(2025 &ndash; 2026)</span></div>
+  <ul>
+    <li>Developed a web-based chatbot application to assist tourists with travel-related information using Java-based backend technologies.</li>
+    <li>Built the chatbot using Java (Servlets/JSP), HTML, CSS, JavaScript, and MySQL.</li>
+    <li>Implemented text and voice-based search for user queries.</li>
+    <li>Integrated real-time responses for places, directions, and travel information.</li>
+    <li>Used JDBC-based database management to store tourist locations, FAQs, and services.</li>
+    <li>Enabled map integration and weather information for a better user experience.</li>
+  </ul>
+
+  <div class="job">Medistore <span>&mdash; Pharmacy Management System (2025 &ndash; 2026)</span></div>
+  <ul>
+    <li>Co-developed a Java-based Pharmacy Management System to improve the efficiency and accuracy of pharmacy operations.</li>
+    <li>Focused on pharmaceutical inventory management and improved inventory control.</li>
+    <li>Streamlined pharmacy operations and designed a user-friendly interface to support staff productivity.</li>
+  </ul>
+
+  <h2>Education</h2>
+  <p><strong>Bachelor of Information Technology</strong> &mdash; V.P.M R.Z Shah College (2023 &ndash; 2026)</p>
+  <p><strong>12th</strong> &ndash; Manjunatha College of Commerce (2022 &ndash; 2023)</p>
+
+  <h2>Achievements</h2>
+  <ul>
+    <li>Built a backend AI project (Support Copilot) using Spring Boot, Spring AI, RAG, JWT security, tenant isolation, tool calling with human approval, PostgreSQL and Qdrant.</li>
+    <li>Built a real-world chatbot project with voice and database integration.</li>
+    <li>Strong interest in backend development and scalable, Java-based web applications.</li>
+    <li>Actively improving problem-solving and Java development skills.</li>
+  </ul>
+</div>
+</body>
+</html>

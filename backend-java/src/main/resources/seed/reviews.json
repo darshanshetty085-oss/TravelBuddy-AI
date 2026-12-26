@@ -1,0 +1,66 @@
+[
+  {
+    "author_name": "Priya Sharma",
+    "place_name": "Taj Mahal",
+    "rating": 5,
+    "review_text": "Reached at sunrise and the marble turned pink and gold. Book tickets online in advance and go early to avoid the queue.",
+    "visit_date": "2026-11-14",
+    "helpful_count": 24
+  },
+  {
+    "author_name": "Arjun Mehta",
+    "place_name": "Gateway of India",
+    "rating": 4,
+    "review_text": "Great place to start a Mumbai day. Walk over to the Taj hotel and take the ferry to Elephanta from the jetty behind it.",
+    "visit_date": "2026-10-02",
+    "helpful_count": 11
+  },
+  {
+    "author_name": "Sofia Müller",
+    "place_name": "Kerala Backwaters",
+    "rating": 5,
+    "review_text": "A night on a houseboat in Alleppey was the highlight of our trip. Fresh fish curry on deck and birdsong in the morning.",
+    "visit_date": "2026-12-01",
+    "helpful_count": 18
+  },
+  {
+    "author_name": "Rahul Verma",
+    "place_name": "Jaipur Pink City",
+    "rating": 5,
+    "review_text": "Amber Fort in the morning, Hawa Mahal photos at 8 am, then street shopping in Johari Bazaar. Two days is enough for the main sights.",
+    "visit_date": "2026-09-21",
+    "helpful_count": 14
+  },
+  {
+    "author_name": "Emma Collins",
+    "place_name": "Varanasi Ghats",
+    "rating": 4,
+    "review_text": "The Ganga Aarti at Dashashwamedh Ghat is crowded but moving. Take a sunrise boat ride for quiet views of the ghats.",
+    "visit_date": "2026-11-05",
+    "helpful_count": 9
+  },
+  {
+    "author_name": "Neha Kapoor",
+    "place_name": "Manali Valley",
+    "rating": 5,
+    "review_text": "Old Manali cafes, apple orchards and snow on the peaks. Carry a jacket even in summer if you plan to go up to Solang.",
+    "visit_date": "2026-08-17",
+    "helpful_count": 7
+  },
+  {
+    "author_name": "Daniel Okafor",
+    "place_name": "Hampi Ruins",
+    "rating": 5,
+    "review_text": "Rent a bicycle and explore the boulders and temples at your own pace. Matanga Hill is the best sunset spot.",
+    "visit_date": "2026-10-27",
+    "helpful_count": 6
+  },
+  {
+    "author_name": "Aiko Tanaka",
+    "place_name": "Rishikesh",
+    "rating": 4,
+    "review_text": "Evening Ganga Aarti at Parmarth Niketan, then river rafting the next day. Book rafting from a licensed operator only.",
+    "visit_date": "2026-11-20",
+    "helpful_count": 5
+  }
+]

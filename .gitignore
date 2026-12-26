@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / Frontend
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Java / Maven
+backend-java/target/
+**/target/
+*.class
+*.war
+*.ear
+
+# Environment variables & secrets (NEVER commit)
+.env
+**/.env
+.env.*
+!.env.example
+!env.example
+*.pem
+*.key
+
+# Local SQLite databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Python caches
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

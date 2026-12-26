@@ -1,0 +1,7 @@
+node_modules/
+dist/
+backend-java/
+TravelBuddyMobile/
+first - Copy/
+*.db
+.git/

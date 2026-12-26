@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in - TravelBuddy AI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/login.css?v=3" />
+  <style>
+    .role-btn[hidden], .role-switch[hidden] { display: none !important; }
+    .form-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .forgot-link { background: none; border: none; padding: 0; color: #a5b4fc; font-size: 0.82rem; cursor: pointer; text-decoration: underline; font-family: inherit; }
+    .demo-btn { width: 100%; margin-top: 0.7rem; padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid rgba(129, 140, 248, 0.45); background: rgba(99, 102, 241, 0.14); color: #e0e7ff; font: inherit; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; }
+    .demo-btn:hover { border-color: #818cf8; }
+    .form-message.info { background: rgba(99, 102, 241, 0.14); border-color: rgba(99, 102, 241, 0.4); color: #c7d2fe; }
+  </style>
+</head>
+<body class="role-user">
+  <main class="login-shell">
+    <section class="login-showcase">
+      <a href="/" class="showcase-brand">
+        <span class="brand-icon"><i class="fas fa-compass"></i></span>
+        <span>TravelBuddy AI</span>
+      </a>
+
+      <div class="showcase-copy">
+        <span class="showcase-tag"><i class="fas fa-sparkles"></i> Smart travel companion</span>
+        <h2>Plan smarter.<br />Travel further.</h2>
+        <p>Your one place for AI trip plans, hotel and ticket bookings, UPI payments and honest traveler reviews across India.</p>
+      </div>
+
+      <ul class="showcase-points">
+        <li><i class="fas fa-robot"></i> AI trip plans for any city</li>
+        <li><i class="fas fa-ticket"></i> Book hotels and attraction tickets</li>
+        <li><i class="fas fa-qrcode"></i> Pay by UPI with a QR code</li>
+      </ul>
+
+      <div class="showcase-grid" aria-hidden="true"></div>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <a href="/" class="card-brand-mobile">
+          <span class="brand-icon"><i class="fas fa-compass"></i></span>
+          <span>TravelBuddy AI</span>
+        </a>
+
+        <div class="role-switch" role="tablist" aria-label="Account type">
+          <button type="button" class="role-btn active" id="tab-user" data-role="user" role="tab" aria-selected="true">
+            <i class="fas fa-user"></i> Traveler
+          </button>
+          <button type="button" class="role-btn" id="tab-admin" data-role="admin" role="tab" aria-selected="false" hidden>
+            <i class="fas fa-user-shield"></i> Admin
+          </button>
+        </div>
+
+        <h1 id="form-title">Welcome back, traveler</h1>
+        <p id="form-subtitle" class="form-subtitle">Sign in to see your bookings and plan your next trip.</p>
+
+        <div id="form-message" class="form-message" role="alert" hidden></div>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" id="toggle-password" class="toggle-password" aria-label="Show password">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <span class="role-hint" id="role-hint">
+              <i class="fas fa-circle-info"></i> Sign in with your traveler account
+            </span>
+            <button type="button" id="forgot-link" class="forgot-link">Forgot password?</button>
+          </div>
+
+          <button type="submit" id="submit-btn" class="submit-btn">
+            <span id="submit-label">Sign in</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button type="button" id="demo-btn" class="demo-btn">
+            <i class="fas fa-wand-magic-sparkles"></i> Try Demo Login
+          </button>
+        </form>
+
+        <div id="demo-user-note" class="demo-note">
+          <i class="fas fa-key"></i>
+          <span>Demo traveler: <strong>demo@travelbuddy.local</strong> / <strong>demo1234</strong></span>
+        </div>
+        <div id="demo-note" class="demo-note" hidden>
+          <i class="fas fa-key"></i>
+          <span>Demo admin: <strong>admin@travelbuddy.local</strong> / <strong>admin123</strong></span>
+        </div>
+
+        <p class="switch-link">New traveler? <a href="/login">Create an account</a></p>
+
+        <p class="back-link"><a href="/"><i class="fas fa-arrow-left"></i> Back to TravelBuddy</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var roleButtons = document.querySelectorAll('.role-btn');
+      var form = document.getElementById('login-form');
+      var emailInput = document.getElementById('email');
+      var passwordInput = document.getElementById('password');
+      var togglePassword = document.getElementById('toggle-password');
+      var submitBtn = document.getElementById('submit-btn');
+      var submitLabel = document.getElementById('submit-label');
+      var title = document.getElementById('form-title');
+      var subtitle = document.getElementById('form-subtitle');
+      var roleHint = document.getElementById('role-hint');
+      var demoNote = document.getElementById('demo-note');
+      var messageBox = document.getElementById('form-message');
+      var currentRole = 'user';
+      var API_BASE = (window.TB_API_BASE || '').replace(/\/+$/, '');
+      function apiUrl(path) { return API_BASE + path; }
+      var adminTab = document.getElementById('tab-admin');
+      var roleSwitch = document.querySelector('.role-switch');
+      var forgotLink = document.getElementById('forgot-link');
+      var demoBtn = document.getElementById('demo-btn');
+      var demoUserNote = document.getElementById('demo-user-note');
+      var params = new URLSearchParams(window.location.search);
+      var startAsAdmin = params.get('role') === 'admin';
+      var nextPath = params.get('next');
+      if (!nextPath || nextPath.charAt(0) !== '/' || (nextPath.length > 1 && nextPath.charAt(1) === '/') || nextPath.indexOf('/login') === 0 || nextPath.indexOf('/admin') === 0) {
+        nextPath = '/';
+      }
+      // The Admin tab is not public. It appears only on the direct admin URL (?role=admin).
+      adminTab.hidden = !startAsAdmin;
+      roleSwitch.hidden = !startAsAdmin;
+
+      forgotLink.addEventListener('click', function () {
+        showMessage('Password reset by email is not available in this demo. Create a new account or use Try Demo Login.', 'info');
+      });
+
+      demoBtn.addEventListener('click', function () {
+        emailInput.value = 'demo@travelbuddy.local';
+        passwordInput.value = 'demo1234';
+        if (typeof form.requestSubmit === 'function') {
+          form.requestSubmit();
+        } else {
+          form.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      });
+
+      function hideMessage() {
+        messageBox.hidden = true;
+        messageBox.textContent = '';
+        messageBox.className = 'form-message';
+      }
+
+      function showMessage(text, type) {
+        messageBox.textContent = text;
+        var kind = type === 'error' ? 'error' : type === 'info' ? 'info' : 'success';
+        messageBox.className = 'form-message ' + kind;
+        messageBox.hidden = false;
+      }
+
+      function setRole(role) {
+        currentRole = role;
+        var isAdmin = role === 'admin';
+        document.body.classList.toggle('role-admin', isAdmin);
+        document.body.classList.toggle('role-user', !isAdmin);
+
+        roleButtons.forEach(function (btn) {
+          var active = btn.dataset.role === role;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        title.textContent = isAdmin ? 'Admin sign in' : 'Welcome back, traveler';
+        subtitle.textContent = isAdmin
+          ? 'Use your admin account to manage TravelBuddy.'
+          : 'Sign in to see your bookings and plan your next trip.';
+        submitLabel.textContent = isAdmin ? 'Sign in as admin' : 'Sign in';
+        roleHint.innerHTML = isAdmin
+          ? '<i class="fas fa-shield-halved"></i> Admin access only'
+          : '<i class="fas fa-circle-info"></i> Sign in with your traveler account';
+        demoNote.hidden = !isAdmin;
+        demoUserNote.hidden = isAdmin;
+        demoBtn.hidden = isAdmin;
+        forgotLink.hidden = isAdmin;
+        hideMessage();
+      }
+
+      roleButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setRole(btn.dataset.role);
+        });
+      });
+
+      togglePassword.addEventListener('click', function () {
+        var show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        togglePassword.innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+      });
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideMessage();
+
+        var email = emailInput.value.trim();
+        var password = passwordInput.value;
+
+        if (!email || !password) {
+          showMessage('Please enter your email and password.', 'error');
+          return;
+        }
+        if (!emailInput.checkValidity()) {
+          showMessage('Please enter a valid email address.', 'error');
+          return;
+        }
+
+        var isAdmin = currentRole === 'admin';
+        var endpoint = isAdmin ? '/api/auth/admin/login' : '/api/auth/login';
+        var label = isAdmin ? 'Sign in as admin' : 'Sign in';
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Signing in...';
+
+        try {
+          var res = await fetch(apiUrl(endpoint), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email, password: password })
+          });
+          var data = {};
+          try { data = await res.json(); } catch (e) { data = {}; }
+
+          if (!res.ok || !data.token || !data.user) {
+            var fallback = res.status === 401 || res.status === 403
+              ? (isAdmin ? 'Admin email or password is not correct.' : 'Email or password is not correct.')
+              : res.status === 400
+                ? 'Please check your email and password.'
+                : 'Something went wrong, please retry.';
+            showMessage(data.error || fallback, 'error');
+            return;
+          }
+
+          localStorage.setItem('tb_auth', JSON.stringify({ token: data.token, user: data.user }));
+          var isAdminUser = isAdmin || String(data.user.role || '').toUpperCase() === 'ADMIN';
+          var displayName = data.user.name || (isAdminUser ? 'Admin' : 'Traveler');
+          showMessage(
+            'Welcome, ' + displayName + '! ' + (isAdminUser ? 'Opening your admin dashboard...' : 'Redirecting to TravelBuddy...'),
+            'success'
+          );
+          window.setTimeout(function () {
+            window.location.href = isAdminUser ? '/admin.html' : nextPath;
+          }, 900);
+        } catch (err) {
+          showMessage('Something went wrong, please retry.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = label;
+        }
+      });
+
+      setRole(startAsAdmin ? 'admin' : 'user');
+    })();
+  </script>
+</body>
+</html>

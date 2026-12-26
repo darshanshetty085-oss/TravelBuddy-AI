@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - TravelBuddy AI</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/admin.css?v=1" />
+</head>
+<body class="admin-body">
+  <header class="admin-topbar">
+    <a href="/" class="admin-brand">
+      <span class="admin-brand-icon"><i class="fas fa-compass"></i></span>
+      <span>TravelBuddy <em>Admin</em></span>
+    </a>
+    <div class="admin-topbar-actions">
+      <span class="admin-user" id="admin-user"><i class="fas fa-user-shield"></i> <span id="admin-name">Admin</span></span>
+      <a href="/" class="admin-link-btn"><i class="fas fa-globe"></i> View site</a>
+      <button type="button" id="logout-btn" class="admin-link-btn admin-logout"><i class="fas fa-right-from-bracket"></i> Log out</button>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <div class="admin-heading">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p>Overview of users, bookings and reviews on TravelBuddy.</p>
+      </div>
+      <button type="button" id="refresh-btn" class="admin-refresh-btn">
+        <i class="fas fa-rotate"></i> Refresh
+      </button>
+    </div>
+
+    <div id="admin-message" class="admin-message" role="alert" hidden></div>
+    <div id="admin-loading" class="admin-loading"><i class="fas fa-spinner fa-spin"></i> Loading dashboard...</div>
+
+    <div id="admin-content" hidden>
+      <section class="admin-stats" id="admin-stats" aria-label="Summary"></section>
+
+      <section class="admin-panel">
+        <h2><i class="fas fa-hotel"></i> Recent hotel bookings</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Hotel</th><th>Traveler</th><th>Dates</th><th>Rooms</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="hotel-bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-panel">
+        <h2><i class="fas fa-ticket"></i> Recent ticket bookings</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>#</th><th>Attraction</th><th>Traveler</th><th>Visit date</th><th>Tickets</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="ticket-bookings-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="admin-columns">
+        <section class="admin-panel">
+          <h2><i class="fas fa-star"></i> Recent reviews</h2>
+          <div id="reviews-list" class="admin-review-list"></div>
+        </section>
+
+        <section class="admin-panel">
+          <h2><i class="fas fa-users"></i> Users</h2>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>#</th><th>Name</th><th>Email</th><th>Role</th></tr>
+              </thead>
+              <tbody id="users-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var auth = null;
+      try {
+        auth = JSON.parse(localStorage.getItem('tb_auth') || 'null');
+      } catch (e) {
+        auth = null;
+      }
+
+      if (!auth || typeof auth.token !== 'string' || !auth.user || String(auth.user.role).toUpperCase() !== 'ADMIN') {
+        window.location.replace('/login.html?role=admin');
+        return;
+      }
+
+      var adminName = document.getElementById('admin-name');
+      var messageBox = document.getElementById('admin-message');
+      var loading = document.getElementById('admin-loading');
+      var content = document.getElementById('admin-content');
+      var refreshBtn = document.getElementById('refresh-btn');
+      var logoutBtn = document.getElementById('logout-btn');
+      adminName.textContent = auth.user.name || 'Admin';
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function rupees(value) {
+        return '\u20B9' + Number(value || 0).toLocaleString('en-IN');
+      }
+
+      function showError(text) {
+        messageBox.textContent = text;
+        messageBox.hidden = false;
+      }
+
+      function hideError() {
+        messageBox.hidden = true;
+        messageBox.textContent = '';
+      }
+
+      function logout() {
+        localStorage.removeItem('tb_auth');
+        window.location.replace('/login.html?role=admin');
+      }
+
+      function statusClass(status) {
+        return String(status).toLowerCase() === 'cancelled' ? 'admin-badge cancelled' : 'admin-badge confirmed';
+      }
+
+      function render(data) {
+        var stats = data.stats || {};
+        var cards = [
+          { label: 'Total revenue', value: rupees(stats.revenue), icon: 'fa-indian-rupee-sign' },
+          { label: 'Users', value: stats.users, icon: 'fa-users' },
+          { label: 'Hotel bookings', value: stats.hotelBookings, icon: 'fa-hotel' },
+          { label: 'Ticket bookings', value: stats.ticketBookings, icon: 'fa-ticket' },
+          { label: 'Reviews', value: stats.reviews, icon: 'fa-star' },
+          { label: 'Places', value: stats.attractions, icon: 'fa-map-location-dot' },
+          { label: 'Hotels listed', value: stats.hotels, icon: 'fa-building' },
+          { label: 'Tickets listed', value: stats.tickets, icon: 'fa-tags' }
+        ];
+        document.getElementById('admin-stats').innerHTML = cards.map(function (c) {
+          return '<article class="admin-stat">' +
+            '<span class="admin-stat-icon"><i class="fas ' + c.icon + '"></i></span>' +
+            '<div><div class="admin-stat-value">' + esc(c.value) + '</div>' +
+            '<div class="admin-stat-label">' + esc(c.label) + '</div></div></article>';
+        }).join('');
+
+        var hotels = data.recentHotelBookings || [];
+        document.getElementById('hotel-bookings-body').innerHTML = hotels.length ? hotels.map(function (b) {
+          return '<tr>' +
+            '<td>' + esc(b.booking_id) + '</td>' +
+            '<td>' + esc(b.hotel_name) + (b.city ? '<span class="admin-sub">' + esc(b.city) + '</span>' : '') + '</td>' +
+            '<td>' + esc(b.user_name) + '</td>' +
+            '<td>' + esc(b.check_in) + ' &rarr; ' + esc(b.check_out) + '</td>' +
+            '<td>' + esc(b.rooms) + ' room(s), ' + esc(b.guests) + ' guest(s)</td>' +
+            '<td>' + rupees(b.total_price) + '</td>' +
+            '<td><span class="' + statusClass(b.status) + '">' + esc(b.status) + '</span></td>' +
+            '</tr>';
+        }).join('') : '<tr><td colspan="7" class="admin-empty">No hotel bookings yet.</td></tr>';
+
+        var tickets = data.recentTicketBookings || [];
+        document.getElementById('ticket-bookings-body').innerHTML = tickets.length ? tickets.map(function (b) {
+          return '<tr>' +
+            '<td>' + esc(b.booking_id) + '</td>' +
+            '<td>' + esc(b.attraction_name) + (b.city ? '<span class="admin-sub">' + esc(b.city) + '</span>' : '') + '</td>' +
+            '<td>' + esc(b.user_name) + '</td>' +
+            '<td>' + esc(b.visit_date) + '</td>' +
+            '<td>' + esc(b.quantity) + '</td>' +
+            '<td>' + rupees(b.total_price) + '</td>' +
+            '<td><span class="' + statusClass(b.status) + '">' + esc(b.status) + '</span></td>' +
+            '</tr>';
+        }).join('') : '<tr><td colspan="7" class="admin-empty">No ticket bookings yet.</td></tr>';
+
+        var reviews = data.recentReviews || [];
+        document.getElementById('reviews-list').innerHTML = reviews.length ? reviews.map(function (r) {
+          var rating = Math.max(0, Math.min(5, Number(r.rating) || 0));
+          var stars = '';
+          for (var i = 0; i < 5; i++) stars += i < rating ? '\u2605' : '\u2606';
+          return '<article class="admin-review">' +
+            '<div class="admin-review-head">' +
+            '<strong>' + esc(r.author_name || 'Traveler') + '</strong>' +
+            '<span class="admin-stars" aria-label="' + rating + ' out of 5">' + stars + '</span></div>' +
+            '<div class="admin-sub">' + esc(r.place_name || 'General') +
+            (r.helpful_count ? ' \u2022 ' + esc(r.helpful_count) + ' found helpful' : '') + '</div>' +
+            (r.review_text ? '<p>' + esc(r.review_text) + '</p>' : '') +
+            '</article>';
+        }).join('') : '<div class="admin-empty">No reviews yet.</div>';
+
+        var users = data.users || [];
+        document.getElementById('users-body').innerHTML = users.length ? users.map(function (u) {
+          var role = String(u.role || 'USER').toUpperCase();
+          return '<tr>' +
+            '<td>' + esc(u.user_id) + '</td>' +
+            '<td>' + esc(u.name) + '</td>' +
+            '<td>' + esc(u.email) + '</td>' +
+            '<td><span class="' + (role === 'ADMIN' ? 'admin-badge admin-badge-gold' : 'admin-badge') + '">' + esc(role) + '</span></td>' +
+            '</tr>';
+        }).join('') : '<tr><td colspan="4" class="admin-empty">No users yet.</td></tr>';
+      }
+
+      async function load() {
+        hideError();
+        refreshBtn.disabled = true;
+        if (!content.hidden) {
+          refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+        } else {
+          loading.hidden = false;
+        }
+        try {
+          var apiBase = (window.TB_API_BASE || '').replace(/\/+$/, '');
+          var res = await fetch(apiBase + '/api/admin/overview', {
+            headers: { Authorization: 'Bearer ' + auth.token }
+          });
+          if (res.status === 401 || res.status === 403) {
+            logout();
+            return;
+          }
+          var data = {};
+          try { data = await res.json(); } catch (e) { data = {}; }
+          if (!res.ok) {
+            showError(data.error || 'Could not load the dashboard data.');
+            return;
+          }
+          render(data);
+          content.hidden = false;
+        } catch (err) {
+          showError('Something went wrong, please retry.');
+        } finally {
+          loading.hidden = true;
+          refreshBtn.disabled = false;
+          refreshBtn.innerHTML = '<i class="fas fa-rotate"></i> Refresh';
+        }
+      }
+
+      refreshBtn.addEventListener('click', load);
+      logoutBtn.addEventListener('click', logout);
+      load();
+    })();
+  </script>
+</body>
+</html>

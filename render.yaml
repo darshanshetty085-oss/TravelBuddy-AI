@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: travelbuddy-ai
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend-java/Dockerfile
+    dockerContext: ./backend-java
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DB_PATH
+        value: /app/data/tourist_guide.db
+      - key: APP_JWT_SECRET
+        generateValue: true
