@@ -12,7 +12,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
-    "app.db.path=target/test-tourist-guide.db"
+    "app.db.path=target/test-tourist-guide.db",
+        "app.admin.password=test-admin-password-for-tests",
+        "app.jwt.secret=test-only-jwt-secret-for-tests-0123456789abcdef"
 })
 @AutoConfigureMockMvc
 class TravelBuddyApiTest {
@@ -166,7 +168,7 @@ class TravelBuddyApiTest {
 
         String adminJson = mockMvc.perform(post("/api/auth/admin/login")
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"email\":\"admin@travelbuddy.local\",\"password\":\"admin123\"}"))
+                .content("{\"email\":\"admin@travelbuddy.local\",\"password\":\"test-admin-password-for-tests\"}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.user.role").value("ADMIN"))
                 .andReturn().getResponse().getContentAsString();
