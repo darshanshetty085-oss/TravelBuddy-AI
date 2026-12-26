@@ -8,6 +8,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.io.InputStream;
@@ -29,10 +30,16 @@ public class DatabaseInitializer {
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
+    private final String adminEmail;
+    private final String adminPassword;
 
-    public DatabaseInitializer(JdbcTemplate jdbc, ObjectMapper objectMapper) {
+    public DatabaseInitializer(JdbcTemplate jdbc, ObjectMapper objectMapper,
+            @Value("${app.admin.email:admin@travelbuddy.local}") String adminEmail,
+            @Value("${app.admin.password:}") String adminPassword) {
         this.jdbc = jdbc;
         this.objectMapper = objectMapper;
+        this.adminEmail = adminEmail;
+        this.adminPassword = adminPassword;
     }
 
     @PostConstruct
@@ -368,17 +375,29 @@ public class DatabaseInitializer {
     }
 
     private void seedAdminIfMissing() {
-        String adminEmail = "admin@travelbuddy.local";
+        if (adminPassword == null || adminPassword.isBlank()) {
+            log.warn("Admin seeding is disabled: ADMIN_PASSWORD is not set");
+            return;
+        }
+        String email = (adminEmail == null || adminEmail.isBlank())
+                ? "admin@travelbuddy.local" : adminEmail.trim();
         Integer existing = jdbc.queryForObject(
-            "SELECT COUNT(*) FROM users WHERE LOWER(email) = LOWER(?)", Integer.class, adminEmail
+                "SELECT COUNT(*) FROM users WHERE LOWER(email) = LOWER(?)", Integer.class, email
         );
-        if (existing != null && existing > 0) return;
-        String hash = new BCryptPasswordEncoder().encode("admin123");
+        String hash = new BCryptPasswordEncoder().encode(adminPassword);
+        if (existing != null && existing > 0) {
+            jdbc.update(
+                    "UPDATE users SET password = ?, role = 'ADMIN' WHERE LOWER(email) = LOWER(?)",
+                    hash, email
+            );
+            log.info("Rotated admin user {} password from environment", email);
+            return;
+        }
         jdbc.update(
-            "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
-            "TravelBuddy Admin", adminEmail, hash, "ADMIN"
+                "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
+                "TravelBuddy Admin", email, hash, "ADMIN"
         );
-        log.info("Seeded default admin user {}", adminEmail);
+        log.info("Seeded admin user {} from environment", email);
     }
 
     /**
