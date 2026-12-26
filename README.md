@@ -2,9 +2,9 @@
 
 An India-focused AI travel assistant, destination guide, booking API, and AR navigator built with **React + TypeScript + Vite** on the frontend and **Java Spring Boot 3.4** on the backend — featuring **RAG retrieval**, **AI Agent tool calling**, a standards-compliant **MCP (Model Context Protocol) server**, **JWT authentication**, **Redis caching**, **PostgreSQL (`pgvector`)**, **Docker Compose**, and **AWS ECS Fargate** deployment templates.
 
-**Live demo:** [https://travelbuddy-ai.onrender.com](https://travelbuddy-ai.onrender.com)  
+**Live demo:** [https://travelbuddy-ai.darshanshetty085.prod.page/](https://travelbuddy-ai.darshanshetty085.prod.page/)  
 Demo login: `demo@travelbuddy.local` / `demo1234`  
-The free Render plan sleeps when idle; the first visit can take a few seconds to wake up.
+The free host sleeps after inactivity; the first visit can take ~30 seconds to wake up.
 
 ## Screenshots
 
@@ -206,7 +206,7 @@ reads the platform port, keeps SQLite data in the container and asks Render to g
 1. Push this repository to GitHub.
 2. In Render, choose **New > Blueprint**, connect the GitHub repository and apply `render.yaml`.
 3. Wait for the health check on `/actuator/health` to pass. The stable URL looks like
-   `https://travelbuddy-ai.onrender.com`.
+   `https://your-service.onrender.com`. (The current live demo linked at the top runs on the blitz.cloud free plan.)
 
 Notes: the free plan sleeps after idle time, so the first visit can take a few seconds to wake up.
 The SQLite demo database is recreated from the seed files on each start. Use the demo traveler
