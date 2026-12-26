@@ -2,6 +2,10 @@
 
 An India-focused AI travel assistant, destination guide, booking API, and AR navigator built with **React + TypeScript + Vite** on the frontend and **Java Spring Boot 3.4** on the backend — featuring **RAG retrieval**, **AI Agent tool calling**, a standards-compliant **MCP (Model Context Protocol) server**, **JWT authentication**, **Redis caching**, **PostgreSQL (`pgvector`)**, **Docker Compose**, and **AWS ECS Fargate** deployment templates.
 
+**Live demo:** [https://travelbuddy-ai.onrender.com](https://travelbuddy-ai.onrender.com)  
+Demo login: `demo@travelbuddy.local` / `demo1234`  
+The free Render plan sleeps when idle; the first visit can take a few seconds to wake up.
+
 ---
 
 ## Architecture Overview
