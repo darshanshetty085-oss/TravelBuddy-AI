@@ -6,6 +6,17 @@ An India-focused AI travel assistant, destination guide, booking API, and AR nav
 Demo login: `demo@travelbuddy.local` / `demo1234`  
 The free Render plan sleeps when idle; the first visit can take a few seconds to wake up.
 
+## Screenshots
+
+**Home**
+![TravelBuddy AI home page](docs/screenshots/home.png)
+
+**AI Travel Studio — day-by-day itinerary chat**
+![Chat with a 3-day Goa itinerary](docs/screenshots/chat-itinerary.png)
+
+**Explore India**
+![Explore India attractions, hotels and tickets](docs/screenshots/explore.jpg)
+
 ---
 
 ## Architecture Overview
