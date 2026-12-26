@@ -157,7 +157,6 @@ The test suite starts the Spring Boot context against a local SQLite test databa
 | `/payment` | PaymentDashboard: PhonePe / Paytm UPI QR checkout |
 | `/login` | Register / login with JWT and view or cancel your bookings |
 | `/login.html` | Standalone travel-only login page (the Admin tab is hidden from the public page) |
-| `/login.html?role=admin` | Direct admin login URL; shows the Admin tab |
 | `/admin.html` | Standalone admin dashboard for logged-in admins: stats, bookings, reviews, users |
 | `/Darshan_Shetty_Resume.pdf` | Developer resume PDF |
 | missing pages | Friendly 404 page (HTML); unknown `/api/*` paths return JSON 404 |
@@ -173,15 +172,9 @@ The test suite starts the Spring Boot context against a local SQLite test databa
 - Email: `demo@travelbuddy.local`
 - Password: `demo1234`
 
-**Demo admin**:
+**Admin account**: created or rotated only when the `ADMIN_PASSWORD` environment variable is set (optional `ADMIN_EMAIL`). Never commit it; set it in your hosting provider's secrets.
 
-- The Admin tab is not public. Open the direct URL `http://localhost:8080/login.html?role=admin`.
-- Email: `admin@travelbuddy.local`
-- Password: `admin123`
-- After admin login, the browser opens the admin dashboard at `/admin.html`.
-- Change the admin password in `application.properties` / the database before any real use.
-
-The backend creates these accounts on first start if they are missing. The public database seed adds 23 attractions with photos, 26 hotels across 12+ cities, and 8 sample Community reviews. Seed data is inserted only when rows are missing, so a running database picks up new rows without a rebuild.
+The backend creates the demo traveler account on first start if it is missing. The public database seed adds 23 attractions with photos, 26 hotels across 12+ cities, and 8 sample Community reviews. Seed data is inserted only when rows are missing, so a running database picks up new rows without a rebuild.
 
 Bookings and UPI payments are simulated for this demo. No real reservation is made and no money is charged. The Community page marks the starting reviews as sample data.
 
