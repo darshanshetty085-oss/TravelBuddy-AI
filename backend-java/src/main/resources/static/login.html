@@ -103,10 +103,6 @@
           <i class="fas fa-key"></i>
           <span>Demo traveler: <strong>demo@travelbuddy.local</strong> / <strong>demo1234</strong></span>
         </div>
-        <div id="demo-note" class="demo-note" hidden>
-          <i class="fas fa-key"></i>
-          <span>Demo admin: <strong>admin@travelbuddy.local</strong> / <strong>admin123</strong></span>
-        </div>
 
         <p class="switch-link">New traveler? <a href="/login">Create an account</a></p>
 
@@ -127,7 +123,6 @@
       var title = document.getElementById('form-title');
       var subtitle = document.getElementById('form-subtitle');
       var roleHint = document.getElementById('role-hint');
-      var demoNote = document.getElementById('demo-note');
       var messageBox = document.getElementById('form-message');
       var currentRole = 'user';
       var API_BASE = (window.TB_API_BASE || '').replace(/\/+$/, '');
@@ -194,7 +189,6 @@
         roleHint.innerHTML = isAdmin
           ? '<i class="fas fa-shield-halved"></i> Admin access only'
           : '<i class="fas fa-circle-info"></i> Sign in with your traveler account';
-        demoNote.hidden = !isAdmin;
         demoUserNote.hidden = isAdmin;
         demoBtn.hidden = isAdmin;
         forgotLink.hidden = isAdmin;
