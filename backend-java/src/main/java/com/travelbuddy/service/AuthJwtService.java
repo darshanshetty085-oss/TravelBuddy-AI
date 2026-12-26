@@ -1,6 +1,8 @@
 package com.travelbuddy.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -8,6 +10,7 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.Map;
@@ -18,6 +21,7 @@ import java.util.Map;
 @Service
 public class AuthJwtService {
 
+    private static final Logger log = LoggerFactory.getLogger(AuthJwtService.class);
     private static final Base64.Encoder B64_URL_ENC = Base64.getUrlEncoder().withoutPadding();
     private static final Base64.Decoder B64_URL_DEC = Base64.getUrlDecoder();
 
@@ -27,10 +31,18 @@ public class AuthJwtService {
 
     public AuthJwtService(
             ObjectMapper objectMapper,
-            @Value("${app.jwt.secret:change-this-travelbuddy-dev-secret-in-production-2026}") String secret,
+            @Value("${app.jwt.secret:}") String secret,
             @Value("${app.jwt.ttl-seconds:86400}") long ttlSeconds) {
         this.objectMapper = objectMapper;
-        this.secretBytes = secret.getBytes(StandardCharsets.UTF_8);
+        byte[] configured = (secret == null ? "" : secret).getBytes(StandardCharsets.UTF_8);
+        if (configured.length < 32) {
+            byte[] generated = new byte[32];
+            new SecureRandom().nextBytes(generated);
+            this.secretBytes = generated;
+            log.warn("APP_JWT_SECRET is not set or too short; using a random JWT secret for this run. Set APP_JWT_SECRET in production.");
+        } else {
+            this.secretBytes = configured;
+        }
         this.ttlSeconds = ttlSeconds;
     }
 
